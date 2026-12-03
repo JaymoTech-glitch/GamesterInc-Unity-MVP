@@ -39,7 +39,7 @@ public class GearUpManager : MonoBehaviour
         }
 
         Debug.Log("CORRECT ITEMS!");
-        SceneManager.LoadScene(5);
+        SceneManager.LoadScene("OverWorld");
     }
 
     private IEnumerator AnimateButtonWrong()

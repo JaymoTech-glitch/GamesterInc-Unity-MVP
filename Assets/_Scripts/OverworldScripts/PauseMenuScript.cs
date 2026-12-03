@@ -21,7 +21,7 @@ public class PauseMenuScript : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Escape))    // If escape is pressed
         {
-            if (InfernoCorrectionHolder.IsActive)
+            if (InfernoCorrectionHolder.IsActive || ChaseHazardLesson.IsOpen)
             {
                 Debug.Log("Other menu is open");
                 return;
@@ -56,12 +56,17 @@ public class PauseMenuScript : MonoBehaviour
 
     public void MainMenuButton()          // Button for mainmenu
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 2);       // Goes to mainmenu scene when button is clicked
+        Time.timeScale = 1f;
+        paused = false;
+        SceneManager.LoadScene("MainMenu");
     }
 
     // New function to open pause menu when button is clicked
     public void OpenPauseMenu()
     {
+        if (ChaseHazardLesson.IsOpen)
+            return;
+
         PauseMenuCanvas.SetActive(true);
         Time.timeScale = 0f;
         paused = true;

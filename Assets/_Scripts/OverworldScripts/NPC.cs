@@ -16,8 +16,12 @@ public class NPC : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player") && !DialogueManager.isActive &&
+            !ChaseHazardLesson.IsOpen && !QuestGiverScript.IsQuestWindowActive)
         {
+            if (TryGetComponent(out ChaseHazardLesson lesson) && lesson.TryOpen())
+                return;
+
             // Reset dialogues
             trigger.messages = messagesIncomplete;
             trigger.actors = actorsIncomplete;

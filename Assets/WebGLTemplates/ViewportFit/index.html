@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #171c20;
+      color: white;
+      font: 16px system-ui, sans-serif;
+    }
+    main {
+      --ratio: calc({{{ WIDTH }}} / {{{ HEIGHT }}});
+      width: min(100vw, calc((100vh - 36px) * var(--ratio)));
+      width: min(100vw, calc((100dvh - 36px) * var(--ratio)));
+    }
+    #game { position: relative; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: {{{ WIDTH }}} / {{{ HEIGHT }}};
+      background: #231f20;
+    }
+    #status {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 1em;
+      pointer-events: none;
+    }
+    #status[hidden] { display: none; }
+    footer { height: 36px; display: flex; justify-content: end; }
+    button { font: inherit; color: white; background: #30383d; border: 0; padding: 0 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="game">
+      <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="0"
+        aria-label="{{{ PRODUCT_NAME }}} game"></canvas>
+      <div id="status" role="status">Loading game…</div>
+    </div>
+    <footer><button id="fullscreen" type="button" disabled>Fullscreen</button></footer>
+  </main>
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const status = document.querySelector("#status");
+    const fullscreen = document.querySelector("#fullscreen");
+
+    async function startGame() {
+      try {
+        const game = await createUnityInstance(canvas, {
+          dataUrl: "Build/{{{ DATA_FILENAME }}}",
+          frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+          workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+          codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if MEMORY_FILENAME
+          memoryUrl: "Build/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+          symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+          productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+          productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
+        }, progress => {
+          status.textContent = "Loading game… " + Math.round(progress * 100) + "%";
+        });
+        status.hidden = true;
+        fullscreen.disabled = false;
+        fullscreen.addEventListener("click", () => game.SetFullscreen(1));
+      } catch (error) {
+        status.textContent = "The game could not load. " + error;
+      }
+    }
+
+    startGame();
+  </script>
+</body>
+</html>

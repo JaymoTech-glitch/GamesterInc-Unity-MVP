@@ -69,8 +69,12 @@ public class PlayerMovement : MonoBehaviour
         //Debug.Log("PlayerMovement Update called");
 
         bool cdmPlaying = ChoiceDManager.GetInstance() is not null && ChoiceDManager.GetInstance().dialogueIsPlaying;
-        if (cdmPlaying || DialogueManager.isActive || QuestGiverScript.IsQuestWindowActive)
+        if (cdmPlaying || DialogueManager.isActive || QuestGiverScript.IsQuestWindowActive || ChaseHazardLesson.IsOpen)
         {
+            isMovingToClick = false;
+            isDashing = false;
+            horizontal = vertical = 0;
+            moveToPos = transform.position;
             animator.SetFloat("PosX", 0);
             animator.SetFloat("PosY", 0);
             animator.SetBool("isWalking", false); // Set isWalking to false when not moving
@@ -150,7 +154,7 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         bool cdmPlaying = ChoiceDManager.GetInstance() is not null && ChoiceDManager.GetInstance().dialogueIsPlaying;
-        if (cdmPlaying || DialogueManager.isActive || QuestGiverScript.IsQuestWindowActive)
+        if (cdmPlaying || DialogueManager.isActive || QuestGiverScript.IsQuestWindowActive || ChaseHazardLesson.IsOpen)
         {
             body.velocity = Vector2.zero;
             return;
