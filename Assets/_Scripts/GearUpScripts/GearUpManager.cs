@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,8 +10,7 @@ public class GearUpManager : MonoBehaviour
     [SerializeField] private ItemTier[] itemTiers;
     [SerializeField] private Button confirmButton;
     
-    private Random random = new ();
-    private bool isPlayingWrongAnimation = false;
+    private readonly Random random = new ();
 
     private void Awake()
     {
@@ -27,40 +25,22 @@ public class GearUpManager : MonoBehaviour
 
     private void ConfirmItems()
     {
+        bool allCorrect = true;
         foreach (ItemTier tier in itemTiers)
         {
-            if (tier.itemIndex != 0)
-            {
-                if (!isPlayingWrongAnimation)
-                    StartCoroutine(AnimateButtonWrong());
-                Debug.Log("INCORRECT ITEMS");
-                return;
-            }
+            tier.ShowFeedback();
+            allCorrect &= tier.IsCorrect;
         }
 
-        Debug.Log("CORRECT ITEMS!");
-        SceneManager.LoadScene(5);
-    }
-
-    private IEnumerator AnimateButtonWrong()
-    {
-        isPlayingWrongAnimation = true;
-        float duration = 2.0f;
-        float elapsed = 0.0f;
-        Image buttonImage = confirmButton.image;
-        while (duration > elapsed)
-        {
-            elapsed += Time.deltaTime;
-            buttonImage.color = (elapsed % 1 > 0.5f ? Color.red : Color.black);
-            yield return null;
-        }
-        buttonImage.color = Color.black;
-        isPlayingWrongAnimation = false;
+        if (allCorrect)
+            SceneManager.LoadScene("OverWorld");
     }
 
     [Serializable]
     private class ItemTier
     {
+        private static readonly Color ChangeColor = new Color32(94, 24, 22, 255);
+
         [Tooltip("This string has no particular code purpose, mostly to keep overview from the editor.")]
         public string tierTitle;
         //CORRECT ITEM IS AT INDEX 0:
@@ -70,13 +50,34 @@ public class GearUpManager : MonoBehaviour
         [Header("SEPARATE VARIABLES")]
         [NonSerialized] public int itemIndex = 0;
         public TMP_Text itemTitle;
+        public TMP_Text categoryTitle;
         public Image renderer;
         public Button nextButton, previousButton;
+        public bool IsCorrect => itemIndex == 0;
+
+        private string categoryName;
+        private Color categoryColor;
+        private bool feedbackShown;
 
         public void WakeUp()
         {
+            categoryName = categoryTitle.text;
+            categoryColor = categoryTitle.color;
             nextButton.onClick.AddListener(delegate { ChangeItem(1); });
             previousButton.onClick.AddListener(delegate { ChangeItem(-1); });
+        }
+
+        public void ShowFeedback()
+        {
+            feedbackShown = true;
+            RefreshFeedback();
+        }
+
+        private void RefreshFeedback()
+        {
+            bool needsChange = feedbackShown && !IsCorrect;
+            categoryTitle.text = needsChange ? categoryName + ": change" : categoryName;
+            categoryTitle.color = needsChange ? ChangeColor : categoryColor;
         }
 
         private void ChangeItem(int indexChange)
@@ -94,8 +95,12 @@ public class GearUpManager : MonoBehaviour
             if (itemTitle is not null)
                 itemTitle.text = choices[itemIndex].name;
             if (renderer is not null)
+            {
                 renderer.sprite = choices[itemIndex].sprite;
-            renderer.color = renderer.sprite == null ? Color.clear : Color.white;
+                renderer.color = renderer.sprite == null ? Color.clear : Color.white;
+            }
+            if (feedbackShown)
+                RefreshFeedback();
         }
     }
 
