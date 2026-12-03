@@ -197,7 +197,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 94.8031, y: 20}
+  m_SizeDelta: {x: 164, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &300512369
 MonoBehaviour:
@@ -543,7 +543,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 94.8031, y: 20}
+  m_SizeDelta: {x: 164, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &465440865
 MonoBehaviour:
@@ -786,6 +786,7 @@ MonoBehaviour:
     - name: Fireman's helmet
       sprite: {fileID: 21300000, guid: ff3d99e3e557ee34faf22af90a361d21, type: 3}
     itemTitle: {fileID: 1559452770}
+    categoryTitle: {fileID: 1809767969}
     renderer: {fileID: 577979610}
     nextButton: {fileID: 1613314409}
     previousButton: {fileID: 919945993}
@@ -796,6 +797,7 @@ MonoBehaviour:
     - name: Sunglasses
       sprite: {fileID: 21300000, guid: 565a3bb273750f641aa543f715638b46, type: 3}
     itemTitle: {fileID: 710013381}
+    categoryTitle: {fileID: 1459261630}
     renderer: {fileID: 563059735}
     nextButton: {fileID: 1482393060}
     previousButton: {fileID: 1298676891}
@@ -806,6 +808,7 @@ MonoBehaviour:
     - name: Jacket
       sprite: {fileID: 21300000, guid: 30d90579f38c2254991afab1b36741e9, type: 3}
     itemTitle: {fileID: 1189810200}
+    categoryTitle: {fileID: 300512369}
     renderer: {fileID: 303839014}
     nextButton: {fileID: 767344920}
     previousButton: {fileID: 1594787937}
@@ -816,6 +819,7 @@ MonoBehaviour:
     - name: Gardening gloves
       sprite: {fileID: 21300000, guid: b633aa932fc797448994a983d073a950, type: 3}
     itemTitle: {fileID: 890504786}
+    categoryTitle: {fileID: 2105671487}
     renderer: {fileID: 1778955963}
     nextButton: {fileID: 1870941637}
     previousButton: {fileID: 1911654477}
@@ -826,6 +830,7 @@ MonoBehaviour:
     - name: Sneakers
       sprite: {fileID: 0}
     itemTitle: {fileID: 2085737004}
+    categoryTitle: {fileID: 465440865}
     renderer: {fileID: 757451601}
     nextButton: {fileID: 751427336}
     previousButton: {fileID: 1182533412}
@@ -2596,7 +2601,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 94.8031, y: 20}
+  m_SizeDelta: {x: 164, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1459261630
 MonoBehaviour:
@@ -3338,7 +3343,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 94.8031, y: 20}
+  m_SizeDelta: {x: 164, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1809767969
 MonoBehaviour:
@@ -4197,7 +4202,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 94.8031, y: 20}
+  m_SizeDelta: {x: 164, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2105671487
 MonoBehaviour:
